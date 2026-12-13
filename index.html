@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diên Hựu – Dấu ấn nghìn năm | Chùa Một Cột</title>
+    <style>
+        :root {
+            --primary: #7c2d12;
+            --primary-light: #9a3412;
+            --accent: #b45309;
+            --bg-body: #faf8f5;
+            --bg-card: #ffffff;
+            --text-main: #292524;
+            --text-muted: #57534e;
+            --border: #e7e5e4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Thanh điều hướng */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-left: 18px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Phần mở đầu Hero */
+        .hero {
+            background: linear-gradient(135deg, #451a03 0%, #7c2d12 100%);
+            color: #ffffff;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .hero-tag {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fcd34d;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 20px;
+            font-size: 1.1rem;
+            color: #f5f5f4;
+        }
+
+        .hero-sub {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Khung nội dung chính */
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin: 24px 0 10px;
+        }
+
+        p {
+            margin-bottom: 14px;
+        }
+
+        /* Khung lưu ý */
+        .note-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Hình ảnh */
+        figure {
+            margin: 24px 0;
+            background: var(--bg-card);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+
+        figcaption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Các mốc thời gian nổi bật */
+        .milestones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .milestone-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .milestone-year {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .milestone-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* Timeline Chuyên đề 02 */
+        .timeline {
+            border-left: 3px solid var(--primary);
+            padding-left: 22px;
+            margin: 24px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* Grid biểu tượng nghệ thuật */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Bảng đối chiếu */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            background: var(--bg-card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f5f5f4;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Khối kết luận */
+        .conclusion {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        /* Danh sách tư liệu */
+        .ref-list {
+            margin: 16px 0 20px 20px;
+        }
+
+        .ref-list li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: #292524;
+            color: #d6d3d1;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav a { margin-left: 10px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="brand">DIÊN HỰU · 1049</div>
+            <nav>
+                <a href="#khoi-dung">Khởi dựng</a>
+                <a href="#phat-trien">Phát triển</a>
+                <a href="#kien-truc">Kiến trúc</a>
+                <a href="#gia-tri">Giá trị</a>
+                <a href="#tu-lieu">Tư liệu</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <span class="hero-tag">Hành trình di sản · Thăng Long – Hà Nội</span>
+        <h1>DẤU ẤN NGHÌN NĂM</h1>
+        <p>Chùa Một Cột – từ ngôi chùa Diên Hựu thời Lý đến biểu tượng kiến trúc và văn hóa của Thủ đô hôm nay.</p>
+        <span class="hero-sub">KHỞI DỰNG NĂM 1049 · TRIỀU LÝ THÁI TÔNG</span>
+    </div>
+
+    <main class="container">
+
+        <!-- Giới thiệu -->
+        <section>
+            <span class="section-label">Không gian nghiên cứu lịch sử</span>
+            <h2>Một đóa sen vươn lên giữa dòng thời gian</h2>
+            <p>Chùa Một Cột, tên chữ là <strong>Diên Hựu Tự</strong>, còn có công trình nổi tiếng mang tên <strong>Liên Hoa Đài</strong>. Ngôi chùa được khởi dựng vào năm 1049 dưới triều vua Lý Thái Tông. Hình ảnh một tòa điện nhỏ đặt trên cột giữa hồ đã trở thành dấu ấn đặc biệt của nghệ thuật kiến trúc Phật giáo Việt Nam.</p>
+            <p>Website lần theo bốn lớp nội dung: bối cảnh ra đời, những lần mở rộng – trùng tu, ngôn ngữ kiến trúc và giá trị di sản trong hiện tại.</p>
+
+            <div class="note-box">
+                <strong>Lưu ý khi nghiên cứu:</strong> công trình hiện nay là phiên bản được phục dựng năm 1955. Vì vậy, không nên đồng nhất hoàn toàn hình dáng hiện tại với toàn bộ quần thể Diên Hựu thời Lý.
+            </div>
+
+            <figure>
+                <img src="https://vietnamairlines.com" alt="Chùa Một Cột hiện nay giữa hồ">
+                <figcaption>Chùa Một Cột hiện nay giữa hồ</figcaption>
+            </figure>
+
+            <div class="milestones">
+                <div class="milestone-card">
+                    <span class="milestone-year">1049</span>
